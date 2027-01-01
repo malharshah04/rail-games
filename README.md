@@ -61,6 +61,12 @@ flowchart LR
 
 The built versions are committed in `play/`, so you don't have to build anything to play.
 
+## Before you run it
+
+- **Start it through the small web server below.** Two of the games don't load if you open `index.html` from the folder.
+- **No database and no account.** Scores stay in your browser.
+- **Sharing a copy?** Bharat Rail Simulator and reSL are based on open-source games. Keep the [credits](#credits), and include the MIT and GPL-3.0 licence texts with their code.
+
 ## Start the project
 
 You need a modern browser and [Python 3](https://www.python.org/downloads/), which is only used as a small web server.
