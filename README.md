@@ -186,8 +186,8 @@ The other three come from open-source projects:
 | Train Traffic Control | Malhar Shah | Original | |
 | Orbital Rail | Malhar Shah | Original | |
 | Bharat Rail Simulator | Modified by Malhar Shah | An open-source project | MIT. Models and sounds: [asset credits](bharat-rail-simulator-main/web/docs/ASSET_CREDITS.md) |
-| reSL | Modified by Malhar Shah | [konovalov-aleks](https://github.com/konovalov-aleks/reSL); ShortLine by Andrei Snegov, DOKA, 1992 | [GPL-3.0](https://github.com/konovalov-aleks/reSL) |
-| Radhe Bharat Rail Simulator | Collected by Malhar Shah | [aayushm1069-sudo](https://github.com/aayushm1069-sudo/Radhe-Bharat-Rail-Simulator) | [MIT](https://github.com/aayushm1069-sudo/Radhe-Bharat-Rail-Simulator) |
+| reSL | Modified by Malhar Shah | An open-source project | [GPL-3.0](https://github.com/konovalov-aleks/reSL) |
+| Radhe Bharat Rail Simulator | Modified by Malhar Shah | An open-source project | [MIT](https://github.com/aayushm1069-sudo/Radhe-Bharat-Rail-Simulator) |
 
 Fonts on the entry page, Train Traffic Control and Orbital Rail: Modak, Baloo 2, Barlow Condensed, Shrikhand and Albert Sans, all under the SIL Open Font License.
 
