@@ -1,89 +1,27 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Borivali Station Simulator</title>
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Lilita+One&display=swap');
-
-        body {
-            margin: 0; padding: 0;
-            background: #111;
-            font-family: 'Lilita One', sans-serif;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            width: 100vw;
-            overflow: hidden;
-            background-image: radial-gradient(#333 1px, transparent 1px);
-            background-size: 25px 25px;
-        }
-
-        .menu-box {
-            width: 90vw;
-            max-width: 650px;
-            text-align: center;
-            background: rgba(0, 0, 0, 0.9);
-            /* 🚀 Height 10% badhane ke liye padding increase ki */
-            padding: 15vh 5vw;
-            border: 4px solid #f1c40f;
-            border-radius: 20px;
-            box-shadow: 0 0 30px rgba(241, 196, 15, 0.2);
-            box-sizing: border-box;
-            margin-top: 5vh;
-        }
-
-        h1 {
-            color: #f1c40f;
-            margin: 0 0 1vh 0;
-            text-shadow: 3px 3px 0 #c0392b, 6px 6px 0 #000;
-            letter-spacing: 2px;
-            font-size: clamp(24px, 8vw, 45px);
-            white-space: nowrap;
-        }
-
-        h2 {
-            font-size: clamp(14px, 4vw, 20px);
-            color: #bdc3c7;
-            margin: 0 0 4vh 0;
-            letter-spacing: 3px;
-            text-transform: uppercase;
-            white-space: nowrap;
-        }
-
-        .btn {
-            display: block;
-            /* 🚀 Width 50% kar di */
-            width: 50%;
-            /* 🚀 Button ko center karne ke liye 'auto' margin */
-            margin: 2vh auto;
-            padding: 2vh 0;
-            font-size: clamp(18px, 5vw, 26px);
-            font-family: 'Lilita One', sans-serif;
-            color: white;
-            border: none;
-            border-radius: 12px;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            box-shadow: 0 6px 0 #000;
-            background: linear-gradient(to bottom, #3498db, #2980b9);
-            border: 2px solid #5dade2;
-        }
-
-        .btn:active { transform: translateY(6px); box-shadow: none; }
-        .btn:hover { filter: brightness(1.2); transform: scale(1.05); }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Train Traffic Control</title>
+<meta name="description" content="Run the signals and switches of a Mumbai station.">
+<meta name="theme-color" content="#b9c6b4">
+<link rel="stylesheet" href="panel.css">
 </head>
-<body>
-
-<div class="menu-box">
+<body style="margin:0">
+<main class="menu">
+  <a class="back" href="../../index.html">All rail games</a>
+  <div>
     <h1>Train Traffic Control</h1>
-    <h2>SIGNAL & TRAFFIC CONTROLLER</h2>
-    <button class="btn" onclick="window.location.href='difficulty.html'">▶ PLAY GAME</button>
-    <a href="../../index.html" style="display:inline-block;margin-top:2vh;color:#bdc3c7;font-size:16px">← All rail games</a>
-</div>
-
+    <p>You run the signals. Bring each train into its platform and send it out on time.</p>
+    <svg id="try" viewBox="0 0 1200 190" role="group" aria-label="A signal and a crossover to try"></svg>
+  </div>
+  <nav class="pick" aria-label="Pick a station">
+    <a href="easy.html"><i></i><b>Easy</b><span>Nallasopara, 4 tracks, signals only</span></a>
+    <a href="nor1.html"><i></i><b>Normal</b><span>A terminal where 4 tracks end</span></a>
+    <a href="ver57.html"><i></i><b>Hard</b><span>Borivali, 10 platforms and every crossover</span></a>
+  </nav>
+</main>
+<script src="menu.js"></script>
 </body>
 </html>

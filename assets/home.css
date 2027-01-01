@@ -1,0 +1,39 @@
+@font-face { font-family: Modak; src: url(modak.woff2) format("woff2"); font-display: swap }
+@font-face { font-family: Baloo; src: url(baloo-hindi.woff2) format("woff2"); font-weight: 400 800; unicode-range: U+0900-097F, U+200C-200D, U+20B9, U+25CC; font-display: swap }
+@font-face { font-family: Baloo; src: url(baloo.woff2) format("woff2"); font-weight: 400 800; font-display: swap }
+:root { --red: #e23a26; --deep: #b8260f; --wood: #f4cf9a; --blue: #17a7e0; --sun: #ffd23e; --ink: #2b0a05 }
+* { box-sizing: border-box; margin: 0 }
+html { background: var(--red); color: #fff; font: 600 18px/1.35 Baloo, sans-serif }
+main { position: relative; height: calc(100svh - 62px); min-height: 590px; max-height: 1000px; overflow: hidden }
+#table { position: absolute; inset: 0; width: 100%; height: 100% }
+.middle { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; text-align: center; pointer-events: none; padding-top: 138px }
+.middle a, .middle button { pointer-events: auto }
+h1 { font: 400 clamp(56px, 8.2vw, 118px)/.84 Modak, sans-serif; color: #fff }
+h1 span { display: block; font: 800 .32em/1.15 Baloo, sans-serif; color: var(--sun) }
+#game { width: min(470px, 40vw); min-height: 212px; margin-top: 8px }
+h2 { font: 800 29px/1.05 Baloo, sans-serif; color: var(--sun) }
+.what, .keys { text-wrap: balance } .what { margin: 5px 0 } .keys { font-size: 15px; font-weight: 500 }
+.go { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 12px }
+.go a { color: var(--ink); background: var(--wood); font-weight: 800; text-decoration: none; border-radius: 11px; padding: 7px 17px; box-shadow: 0 5px 0 #c08a48 }
+.go a.play { background: var(--sun); font-size: 23px; line-height: 1.2; padding: 7px 34px; box-shadow: 0 5px 0 #c58e00 }
+.go a:hover { filter: brightness(1.07) } .go a:active { transform: translateY(4px); box-shadow: 0 1px 0 #c58e00 }
+#stops { position: absolute; inset: 0 }
+#stops button { position: absolute; transform: translate(-50%, -50%); border: 0; background: none; cursor: pointer; border-radius: 26px; font: 0/0 a }
+:focus-visible { outline: 4px solid #fff; outline-offset: 4px }
+#train { pointer-events: auto; cursor: grab; touch-action: none } #train.held { cursor: grabbing }
+.stop { transition: transform .35s cubic-bezier(.3, 1.9, .5, 1); transform-box: fill-box; transform-origin: 50% 100% } .stop.here { transform: scale(1.1) }
+.sign { font: 800 21px Baloo, sans-serif; text-anchor: middle; fill: var(--ink) }
+.block { font: 400 31px Modak; text-anchor: middle }
+.puff { fill: #fff; transition: none }
+@keyframes blink { 50% { opacity: .2 } } .here .blink { animation: blink .8s steps(1) infinite }
+@keyframes spin { to { transform: rotate(360deg) } } .here .spin { animation: spin 9s linear infinite }
+@keyframes ride { from { transform: translateX(0) } to { transform: translateX(-66px) } } .here .ride { animation: ride 1.3s linear infinite }
+footer { min-height: 62px; display: flex; gap: 4px 40px; align-items: center; justify-content: space-between; padding: 8px 26px; background: var(--deep); font-size: 15px; font-weight: 500 }
+footer p:last-child { text-align: right } footer a { color: var(--sun) } noscript a { color: #fff }
+@media (max-width: 760px) {
+  main { height: 760px; max-height: none }
+  .middle { padding-top: 60px } h1 { font-size: 13.4vw; line-height: .9; width: 62vw } h1 span { font-size: .5em }
+  #game { width: 62vw; min-height: 292px } h2 { font-size: 24px } .what { font-size: 16px } .keys { font-size: 14px }
+  footer { display: block; padding: 16px 20px } footer p:last-child { text-align: left; margin-top: 8px }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important } }

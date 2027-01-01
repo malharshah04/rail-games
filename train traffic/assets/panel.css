@@ -1,0 +1,76 @@
+/* The look of the three games and the menu: a signal cabin's tiled control panel. */
+@font-face { font-family: Barlow; src: url(barlow-condensed-latin-600-normal.woff2) format("woff2"); font-weight: 400 600; font-display: swap }
+@font-face { font-family: Barlow; src: url(barlow-condensed-latin-800-normal.woff2) format("woff2"); font-weight: 700 900; font-display: swap }
+:root { --tile: #b9c6b4; --seam: #a3b29e; --ink: #1d2622; --slot: #6f7f73; --lit: #fff6b0; --red: #e0261c; --green: #16a34a; --amber: #ffb000 }
+html, body { background: var(--tile) !important; color: var(--ink) !important; font-family: Barlow, sans-serif !important }
+body { background: linear-gradient(var(--seam) 2px, transparent 2px) 0 0 / 44px 44px, linear-gradient(90deg, var(--seam) 2px, transparent 2px) 0 0 / 44px 44px, var(--tile) !important }
+button { font-family: Barlow, sans-serif !important; letter-spacing: 0 !important; text-shadow: none !important; text-transform: none !important }
+:focus-visible { outline: 4px solid #0b5fd8 !important; outline-offset: 2px }
+.station-container { background: none !important }
+
+/* tracks: a dark strip with slots that light up */
+.sleepers { background: var(--ink) !important; top: 2px; height: 16px !important }
+.rail.r1 { top: 8px !important; height: 4px !important; background: repeating-linear-gradient(90deg, var(--slot) 0 26px, transparent 26px 40px) !important }
+.rail.r2 { display: none }
+.crossover .sleepers { top: 2px !important; height: 16px !important; width: 100% !important; background: var(--ink) !important; opacity: 1 !important }
+.crossover::after { top: 8px !important; height: 4px !important; background: repeating-linear-gradient(90deg, var(--slot) 0 18px, transparent 18px 28px) !important; box-shadow: none !important }
+.crossover:hover .sleepers { background: #47574d !important }
+.crossover.active-rail::after { background: repeating-linear-gradient(90deg, var(--lit) 0 18px, transparent 18px 28px) !important; top: 6px !important; height: 8px !important }
+.buffer-end { background: var(--red) !important; border: 0 !important; width: 14px !important; height: 26px !important; top: -3px !important }
+.platform { background: #f5f2e6 !important; border: 0 !important; border-radius: 0 !important; box-shadow: inset 0 0 0 2px var(--ink) !important; color: var(--ink) !important; text-shadow: none !important; font: 800 17px Barlow, sans-serif !important }
+
+/* signals: knobs on the panel */
+.signal, .signal-4a, .signal-4a-right, .signal-5d { background: var(--ink) !important; border: 0 !important; border-radius: 5px !important; box-shadow: none !important; height: 20px !important; gap: 5px !important }
+.signal { width: 54px !important } .signal-4a, .signal-4a-right, .signal-5d { width: 92px !important; opacity: .92 }
+.signal:hover { box-shadow: 0 0 0 5px #fff !important }
+.signal::before { content: ""; position: absolute; inset: -16px -12px }
+.light { width: 17px !important; height: 10px !important; background: #46534b !important; box-shadow: none !important; flex: none }
+.red-active .light-red { background: #ff4b3e !important } .green-active .light-green { background: #2eea74 !important }
+.yellow-active .l-y1, .yellow-active-r .l-y1-r, .yellow-active-5d .l-y1-5d, .double-yellow-active .l-y1, .double-yellow-active .l-y2, .double-yellow-active-r .l-y1-r, .double-yellow-active-r .l-y2-r, .double-yellow-active-5d .l-y1-5d, .double-yellow-active-5d .l-y2-5d { background: var(--amber) !important }
+
+/* trains: flat, one colour each */
+.train-unit { border: 0 !important; border-radius: 2px !important; box-shadow: none !important; outline: 2px solid var(--ink) }
+.local-front, .local-mid, .local-back { background: linear-gradient(#fff 62%, #7b2d8e 0) !important }
+.ac-local-front, .ac-local-mid, .ac-local-back { background: linear-gradient(#fff 62%, #0b7fd1 0) !important }
+.express-engine-red { background: #e0261c !important } .express-engine-green { background: #16a34a !important }
+.express-coach-blue { background: #2f6fd6 !important } .express-coach-red { background: #c62a3c !important }
+.express-coach-blue::after, .express-coach-red::after { background: repeating-linear-gradient(90deg, #fff 0 6px, transparent 6px 10px) !important; box-shadow: none !important }
+.goods-engine { background: #7b2d8e !important } .goods-wagon { background: #a5541c !important }
+.vb-front, .vb-mid, .vb-back { background: #fff !important } .vb-front::after, .vb-mid::after, .vb-back::after { background: #0b5fd8 !important; box-shadow: none !important }
+.local-front, .ac-local-front, .express-engine-red, .express-engine-green, .goods-engine { border-left: 6px solid var(--amber) !important } .local-back, .ac-local-back { border-right: 6px solid var(--amber) !important }
+.train-label { text-shadow: none !important; background: var(--ink) !important; border: 0 !important; color: #fff !important; font-family: Barlow, sans-serif !important; box-shadow: none !important }
+.train-label .fst-slw { color: var(--ink) !important; background: var(--lit); padding: 0 5px; white-space: nowrap }
+
+/* platform indicators */
+.indicator { background: var(--ink) !important; border: 0 !important; border-radius: 4px !important; box-shadow: none !important } .indicator::before { display: none }
+.ind-header { color: #b9c6b4 !important; border-color: #46534b !important; font-family: Barlow, sans-serif !important; font-weight: 600 !important; letter-spacing: 0 !important; text-transform: none !important }
+.ind-data { color: var(--amber) !important; text-shadow: none !important; font-family: Barlow, sans-serif !important; font-weight: 800 !important }
+.pf-shine { color: #fff !important; text-shadow: none !important } .board-delay-text { color: #ff8379 !important; text-shadow: none !important }
+
+/* score, buttons, messages */
+#game-ui { background: var(--ink) !important; border: 0 !important; border-radius: 4px !important; box-shadow: none !important; text-shadow: none !important; font: 600 20px Barlow, sans-serif !important; letter-spacing: 0 !important; padding: 5px 20px !important }
+.ui-val { text-shadow: none !important; font-size: 24px !important; font-weight: 800 } #scoreVal { color: #2eea74 !important } #delayVal { color: #ff8379 !important }
+.menu-icon-btn { background: #f5f2e6 !important; color: var(--ink) !important; border: 0 !important; border-radius: 4px !important; box-shadow: 0 4px 0 var(--ink); font-family: Barlow, sans-serif !important; font-weight: 800 !important; font-size: 19px !important; padding: 7px 18px !important }
+.menu-icon-btn:hover { background: #fff !important } .menu-icon-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--ink) }
+.modal-overlay { background: #1d2622d9 !important }
+.modal-content, #game-over { background: #f5f2e6 !important; color: var(--ink) !important; border: 0 !important; border-radius: 6px !important; box-shadow: none !important; font-family: Barlow, sans-serif !important; font-size: 20px; padding: 26px 34px !important }
+.modal-content ul { font-size: 20px !important; padding-left: 20px; line-height: 1.35 } .modal-content p { margin: 6px 0 }
+.modal-content h2, #game-over h1 { color: var(--ink) !important; font: 800 44px/1 Barlow, sans-serif !important; margin-bottom: 12px !important }
+#game-over h1 { color: var(--red) !important } #game-over p, #game-over h2 { color: var(--ink) !important; text-shadow: none !important; font: 600 24px/1.2 Barlow, sans-serif !important }
+.modal-content button, #game-over button { background: var(--ink) !important; color: #fff !important; border: 0 !important; border-radius: 4px !important; box-shadow: none !important; font-size: 21px !important; font-weight: 800 !important; padding: 10px 22px !important; cursor: pointer }
+#game-over button:first-child, .modal-content button:first-child:not(:last-child), .close-modal { background: var(--green) !important }
+.m-arrow-container, .m-arrow-shape, .m-arrow-txt { background: none !important; border: 0 !important; box-shadow: none !important }
+.m-arrow-shape, .m-arrow-txt { color: var(--ink) !important; text-shadow: none !important; font-family: Barlow, sans-serif !important }
+.m-arrow-txt span { color: inherit !important }
+
+/* the menu */
+.menu { box-sizing: border-box; min-height: 100vh; min-height: 100svh; display: grid; grid-template-rows: auto 1fr auto; padding: 24px clamp(18px, 4vw, 56px); overflow-x: hidden }
+.menu a { color: var(--ink) } .menu .back { font-size: 20px; font-weight: 600; justify-self: start }
+.menu h1 { font-size: clamp(54px, min(11.4vw, 21vh), 186px); font-weight: 800; line-height: .8; margin: clamp(16px, 4vh, 40px) 0 10px; letter-spacing: -.02em } .menu p { font-size: clamp(20px, 1.9vw, 27px); font-weight: 600; margin: 0; max-width: 34em }
+.menu svg { width: 100%; height: auto; display: block; overflow: visible; margin: clamp(34px, 8vh, 96px) 0 20px }
+.menu .pick { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(10px, 1.6vw, 24px) }
+.pick a { background: var(--ink); color: #fff; text-decoration: none; border-radius: 6px; padding: 14px 20px 16px; display: grid; grid-template-columns: auto 1fr; gap: 0 14px; align-items: center }
+.pick i { width: 34px; height: 34px; border-radius: 50%; background: #46534b; grid-row: span 2 } .pick b { font-size: clamp(26px, 2.8vw, 42px); font-weight: 800; line-height: 1 } .pick span { font-size: 19px; font-weight: 600; color: #b9c6b4 }
+.pick a:hover i, .pick a:focus-visible i, .pick a:nth-child(1) i { background: #2eea74 } .pick a:nth-child(2) i { background: var(--amber) } .pick a:nth-child(3) i { background: #ff4b3e } .pick a:hover { background: #33423a }
+@media (max-width: 700px) { .menu svg { width: 200% } .menu .pick { grid-template-columns: 1fr } }
+@media (max-width: 950px), (max-height: 500px) { .menu-icon-btn { font-size: 13px !important; padding: 5px 9px !important } .modal-content h2, #game-over h1 { font-size: 32px !important } .modal-content ul, .modal-content { font-size: 17px !important } }

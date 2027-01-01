@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html>
 <head>
+    <meta name="theme-color" content="#b9c6b4">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, orientation=landscape">
-<title>Borivali Station: Train Control Simulator</title>
+<title>Terminal, normal: Train Traffic Control</title>
 <style>
-    @import url('https://fonts.googleapis.com/css2?family=Lilita+One&display=swap'); /* MODIFIED: Image jaisa stroke/cartoon font import kiya hai */
 
     /* 
     =========================================================
@@ -640,56 +640,13 @@ html { -webkit-text-size-adjust: 100%; } /* MANUAL ADJUST: Prevents mobile brows
         }
 
 </style>
+<link rel="stylesheet" href="panel.css">
 </head>
 <body>
 
 
 
-<!-- INTERNET BLOCKER SCREEN -->
-<div id="offline-blocker" style="display:none; position:fixed; top:0vh; left:0vw; width:100vw; height:100vh; background:rgba(0,0,0,0.98); z-index:999999; flex-direction:column; justify-content:center; align-items:center; text-align:center;">
-    <h1 style="color:#e74c3c; font-size:50px; font-family:'Lilita One', sans-serif; text-shadow: 2px 2px 0px #000;">NO INTERNET!</h1>
-    <p style="color:#f1c40f; font-size:24px; font-family:'Lilita One', sans-serif; text-shadow: 1px 1px 0px #000;">Turn on your mobile data or WiFi to play games.</p>
-</div>
 
-<script>
-    function enforceInternetCheck() {
-        const blocker = document.getElementById('offline-blocker');
-        if (navigator.onLine) {
-            // Net aagaya - Blocker hatao aur game resume karo
-            if (blocker.style.display !== 'none') {
-                blocker.style.display = 'none';
-
-                if (typeof isPaused !== 'undefined') {
-                    isPaused = false;
-                    const bgm = document.getElementById('bgm');
-                    const pauseBtn = document.getElementById('pauseBtn');
-                    if(bgm && pauseBtn && !pauseBtn.innerText.includes("RESUME")) {
-                        bgm.play().catch(e => console.log(e));
-                    }
-                }
-            }
-        } else {
-            // Net gaya - Blocker dikhao aur game pause karo
-            if (blocker.style.display !== 'flex') {
-                blocker.style.display = 'flex';
-
-                if (typeof isPaused !== 'undefined') {
-                    isPaused = true;
-                    const bgm = document.getElementById('bgm');
-                    if(bgm) bgm.pause();
-                }
-            }
-        }
-    }
-
-    window.addEventListener('online', enforceInternetCheck);
-    window.addEventListener('offline', enforceInternetCheck);
-
-    // DOUBLE SAFETY: Har 1 second mein forcefully check karega
-    setInterval(enforceInternetCheck, 1000);
-
-    enforceInternetCheck();
-</script>
     <!-- TOP MENU BAR -->
 <!-- BOTTOM MENU BAR -->
 
@@ -705,12 +662,12 @@ html { -webkit-text-size-adjust: 100%; } /* MANUAL ADJUST: Prevents mobile brows
         </div>
     </div>
 <div id="bottom-menu-bar">
-    <button class="menu-icon-btn" onclick="goHome()">🏠 HOME</button>
-    <button class="menu-icon-btn" id="pauseBtn" onclick="togglePause()">⏸ PAUSE</button>
-    <button class="menu-icon-btn" id="muteBtn" onclick="toggleMute()">🔊 MUTE</button>
-    <button class="menu-icon-btn" onclick="showModal('instructionModal')">📖 HOW TO PLAY</button>
-    <button class="menu-icon-btn" onclick="showModal('aboutModal')">ℹ️ ABOUT</button>
-    <button class="menu-icon-btn" onclick="openFullscreen()">🔲 FULLSCREEN</button>
+    <button class="menu-icon-btn" onclick="goHome()">Home</button>
+    <button class="menu-icon-btn" id="pauseBtn" onclick="togglePause()">Pause</button>
+    <button class="menu-icon-btn" id="muteBtn" onclick="toggleMute()">Mute</button>
+    <button class="menu-icon-btn" onclick="showModal('instructionModal')">How to play</button>
+    <button class="menu-icon-btn" onclick="showModal('aboutModal')">About</button>
+    <button class="menu-icon-btn" onclick="openFullscreen()">Full screen</button>
 </div>
 <!-- INSTRUCTION MODAL -->
 <div id="instructionModal" class="modal-overlay">
@@ -747,8 +704,8 @@ html { -webkit-text-size-adjust: 100%; } /* MANUAL ADJUST: Prevents mobile brows
     <h2 id="final-score-display" style="color: #39ff14; font-size: 20px; font-family: 'Lilita One', sans-serif; margin-top: 5px; margin-bottom: 10px; text-shadow: 2px 2px 0px #000, 0 0 10px #39ff14;">FINAL SCORE: 0</h2>
 
     <div style="display: flex; gap: 15px; justify-content: center; margin-top: 10px;">
-        <button onclick="watchAdToResume()" style="padding: 10px 20px; font-size: 18px; font-weight: 900; background: #f1c40f; color: #000; border: none; border-radius: 8px; cursor: pointer; box-shadow: 0 0 15px #f1c40f; font-family: 'Lilita One', sans-serif;">📺 WATCH AD TO CONTINUE</button>
-        <button onclick="location.reload()" style="padding: 10px 20px; font-size: 18px; font-weight: 900; background: #e74c3c; color: #fff; border: none; border-radius: 8px; cursor: pointer; box-shadow: 0 0 15px #e74c3c; font-family: 'Lilita One', sans-serif;">🔄 RESTART (0 SCORE)</button>
+        <button onclick="watchAdToResume()" style="padding: 10px 20px; font-size: 18px; font-weight: 900; background: #f1c40f; color: #000; border: none; border-radius: 8px; cursor: pointer; box-shadow: 0 0 15px #f1c40f; font-family: 'Lilita One', sans-serif;">Carry on</button>
+        <button onclick="location.reload()" style="padding: 10px 20px; font-size: 18px; font-weight: 900; background: #e74c3c; color: #fff; border: none; border-radius: 8px; cursor: pointer; box-shadow: 0 0 15px #e74c3c; font-family: 'Lilita One', sans-serif;">Start again</button>
     </div>
 </div>
 
@@ -2968,7 +2925,7 @@ function toggleMute() {
     const muteBtn = document.getElementById('muteBtn');
     isMuted = !isMuted;
     bgm.muted = isMuted;
-    muteBtn.innerText = isMuted ? "🔇 UNMUTE" : "🔊 MUTE";
+    muteBtn.innerText = isMuted ? "Unmute" : "Mute";
 }
 
 // ⏸ Pause Logic (Fixed logic without killing animation loop)
@@ -2977,10 +2934,10 @@ function togglePause() {
     const pauseBtn = document.getElementById('pauseBtn');
     
     if (isPaused) {
-        pauseBtn.innerText = "▶ RESUME";
+        pauseBtn.innerText = "Resume";
         document.getElementById('bgm').pause();
     } else {
-        pauseBtn.innerText = "⏸ PAUSE";
+        pauseBtn.innerText = "Pause";
         document.getElementById('bgm').play();
     }
 }
@@ -3362,5 +3319,6 @@ scoreObserver.observe(gameOverBox, { attributes: true, attributeFilter: ['style'
     setInterval(forceDesktopLayout, 500);
 </script>
 
+<script src="panel.js"></script>
 </body>
 </html>

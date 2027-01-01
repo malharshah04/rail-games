@@ -1,13 +1,16 @@
 {
   "name": "Orbital Rail",
   "short_name": "Orbital Rail",
-  "description": "Interplanetary freight rail dispatcher — retro space puzzle game",
+  "description": "Lay rails between planets and send the freight home.",
   "start_url": "./index.html",
-  "display": "fullscreen",
-  "orientation": "portrait",
-  "background_color": "#050a1a",
-  "theme_color": "#050a1a",
-  "categories": ["games", "puzzle"],
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0b4034",
+  "theme_color": "#0b4034",
+  "categories": [
+    "games",
+    "puzzle"
+  ],
   "icons": [
     {
       "src": "icons/icon-192.png",
@@ -21,7 +24,5 @@
       "type": "image/png",
       "purpose": "any maskable"
     }
-  ],
-  "screenshots": [],
-  "prefer_related_applications": false
+  ]
 }

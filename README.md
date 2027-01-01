@@ -1,19 +1,29 @@
-# 🚆 Rail Games
+# Rail Games
 
-Four train games behind one entry page. Open the page, pick a game and play it in your browser.
+Four train games behind one entry page. Drive the wooden toy train to a station, and play that game in your browser.
 
-**▶ Play online: https://malharshah04.github.io/rail-games/**
+**Play online: https://malharshah04.github.io/rail-games/**
 
-| # | Game | What you do | Opens |
-| --- | --- | --- | --- |
-| 1 | **Bharat Rail Simulator** | Drive Indian electric locomotives in 3D | `play/bharat-rail/` |
-| 2 | **Train Traffic Control** | Control signals and switches at a Mumbai station | `train traffic/assets/` |
-| 3 | **reSL (ShortLine)** | Build track and dispatch trains in a rebuilt 1992 DOS game | `play/resl/` |
-| 4 | **Orbital Rail** | Route freight between space stations | `orbital-rail/` |
+![The entry page, a wooden toy railway](assets/home.jpg)
 
-The repository also contains the source of **Radhe Bharat Rail Simulator**, a Windows game made with Godot and C#. It can't run in a browser, so it is not one of the four. See [how to open it](#radhe-bharat-rail-simulator-godot).
+| Game | What you do | Opens |
+| --- | --- | --- |
+| **Bharat Rail Simulator** | Drive Indian electric engines in 3D | `play/bharat-rail/` |
+| **Train Traffic Control** | Run the signals and crossovers of a Mumbai station | `train traffic/assets/` |
+| **reSL (ShortLine)** | Lay track and send out trains in a rebuilt 1992 DOS game | `play/resl/` |
+| **Orbital Rail** | Lay rails between planets and deliver freight | `orbital-rail/` |
 
-![Bharat Rail Simulator](assets/bharat-rail.jpg)
+The repository also has the source of **Radhe Bharat Rail Simulator**, a Windows game made with Godot and C#. It can't run in a browser, so it is not one of the four. See [how to open it](#radhe-bharat-rail-simulator-godot).
+
+| Train Traffic Control | Orbital Rail |
+| --- | --- |
+| ![A station drawn as a signal cabin's control panel](assets/train-traffic.jpg) | ![Planets joined by rails](assets/orbital-rail.jpg) |
+
+## Features
+
+- **Entry page.** Press a station, use the arrow keys, or drag the train along its track. Press the engine for its whistle.
+- **Train Traffic Control.** Three stations drawn as a signal cabin's control panel: easy, normal and hard. Lit slots show which crossovers are set. Works with the mouse, touch and keyboard.
+- **Orbital Rail.** Six sectors. Rail is limited, so you choose where a second line is worth it, and use signals and planets to hold trains back. Finished sectors stay open, and it works without the internet once loaded.
 
 ## How the pages connect
 
@@ -24,11 +34,9 @@ flowchart LR
     Home --> TMenu["train traffic/assets/<br/>index.html"]
     Home --> Resl["play/resl/"]
     Home --> Orbital["orbital-rail/"]
-    TMenu --> Diff["difficulty.html"]
-    Diff --> Easy["easy.html"]
-    Diff --> Normal["nor1.html"]
-    Diff --> Complex["ver57.html"]
-    Home -. "Easy, Normal, Complex" .-> Diff
+    TMenu --> Easy["easy.html"]
+    TMenu --> Normal["nor1.html"]
+    TMenu --> Hard["ver57.html"]
 ```
 
 Each game's first screen has an **All rail games** link back to the entry page.
@@ -75,27 +83,40 @@ None of the games uses a database or an account. Scores, settings and saved game
 
 | Game | Controls |
 | --- | --- |
+| Entry page | Arrow keys, or drag the train |
 | Bharat Rail Simulator | `X` release brake, `Space` brake, `W`/`S` power up/down, `H` horn, `C` or `1`–`6` camera, `Esc` menu |
-| Train Traffic Control | Click signals, use the switch buttons. **How to play** is inside the game |
+| Train Traffic Control | Press signals and crossovers. `Tab` and `Enter` work too, and `P` pauses |
 | reSL | `Space` switches between build and run. Left click picks track or toggles a signal. Right click builds track or calls a train. Long press works as right click on touch screens |
-| Orbital Rail | Drag between stations to draw track, **Launch**, then tap signals and junctions |
+| Orbital Rail | Drag between planets to lay rail, **Send trains**, then press signals and planets. Keys: `1` `2` lays rail between planets 1 and 2, `1` `Shift+2` changes its signal, `H` `1` holds planet 1, `Space` pauses |
 
 ## Libraries and tools
 
 | Game | Language | Libraries and tools |
 | --- | --- | --- |
-| Entry page | HTML, CSS | none |
+| Entry page | HTML, CSS, JavaScript | none |
 | Bharat Rail Simulator | JavaScript | React 19, React Three Fiber, Three.js, Vite (listed in [`package.json`](bharat-rail-simulator-main/web/package.json)) |
 | Train Traffic Control | HTML, JavaScript | none |
 | reSL | C++20 | SDL2, SDL2_image, CMake, Emscripten |
-| Orbital Rail | HTML, JavaScript | none (Canvas, service worker for offline play) |
+| Orbital Rail | HTML, JavaScript | none (Canvas, and a service worker for offline play) |
 | Radhe Bharat Rail Simulator | C# | Godot 4.7 .NET, Jolt Physics |
 
 There is no `requirements.txt`, because no game needs Python packages. reSL has optional Python scripts that regenerate its graphics; they use `numpy` and `pillow`.
 
 ## Change and rebuild a game
 
-Train Traffic Control and Orbital Rail have no build step: edit the HTML and reload.
+The entry page, Train Traffic Control and Orbital Rail have no build step: edit the files and reload.
+
+| To change | Look in |
+| --- | --- |
+| The toy railway | `assets/home.js` and `assets/home.css` |
+| The look of Train Traffic Control | `train traffic/assets/panel.css` |
+| Orbital Rail's sectors, speed and amount of rail | `SECTORS` in `orbital-rail/rules.js` |
+
+Test the rules of Orbital Rail with Node.js 22 or newer:
+
+```bash
+node --test orbital-rail/rules.test.js
+```
 
 ### Bharat Rail Simulator
 
@@ -137,7 +158,7 @@ It is an alpha. Its own [README](Radhe-Bharat-Rail-Simulator-main/README.md) say
 rail-games/
 ├── index.html                        entry page
 ├── start.bat                         starts a local server on Windows
-├── assets/                           pictures for the entry page
+├── assets/                           the entry page's code, fonts and pictures
 ├── play/
 │   ├── bharat-rail/                  built game
 │   └── resl/                         built game
@@ -148,22 +169,24 @@ rail-games/
 └── Radhe-Bharat-Rail-Simulator-main/ source
 ```
 
-## Credits and licences
+## Credits
 
 **Created by [Malhar Shah](https://github.com/malharshah04):** Train Traffic Control, Orbital Rail, the Rail Games entry page, and the changes that make all the games run together in the browser.
 
-The other three come from open-source projects. Each licence file names the original authors and has to stay with the code:
+The other three come from open-source projects:
 
 | Game | This version | Based on | Licence |
 | --- | --- | --- | --- |
 | Train Traffic Control | Malhar Shah | Original | |
 | Orbital Rail | Malhar Shah | Original | |
-| Bharat Rail Simulator | Modified by Malhar Shah | An open-source project | [MIT](bharat-rail-simulator-main/LICENSE). Models and sounds: [asset credits](bharat-rail-simulator-main/web/docs/ASSET_CREDITS.md) |
-| reSL | Modified by Malhar Shah | [konovalov-aleks](https://github.com/konovalov-aleks/reSL); ShortLine by Andrei Snegov, DOKA, 1992 | [GPL-3.0](reSL-main/LICENSE) |
-| Radhe Bharat Rail Simulator | Collected by Malhar Shah | [aayushm1069-sudo](https://github.com/aayushm1069-sudo/Radhe-Bharat-Rail-Simulator) | [MIT](Radhe-Bharat-Rail-Simulator-main/LICENSE) |
+| Bharat Rail Simulator | Modified by Malhar Shah | An open-source project | MIT. Models and sounds: [asset credits](bharat-rail-simulator-main/web/docs/ASSET_CREDITS.md) |
+| reSL | Modified by Malhar Shah | [konovalov-aleks](https://github.com/konovalov-aleks/reSL); ShortLine by Andrei Snegov, DOKA, 1992 | [GPL-3.0](https://github.com/konovalov-aleks/reSL) |
+| Radhe Bharat Rail Simulator | Collected by Malhar Shah | [aayushm1069-sudo](https://github.com/aayushm1069-sudo/Radhe-Bharat-Rail-Simulator) | [MIT](https://github.com/aayushm1069-sudo/Radhe-Bharat-Rail-Simulator) |
 
-Changes made here: a link back to the entry page in the four browser games, a mouse position fix and a build fix in reSL, and no analytics in Bharat Rail Simulator.
+Fonts on the entry page, Train Traffic Control and Orbital Rail: Modak, Baloo 2, Barlow Condensed, Shrikhand and Albert Sans, all under the SIL Open Font License.
+
+Changes made to the other games: a link back to the entry page in the browser games, a mouse position fix and a build fix in reSL, and no analytics in Bharat Rail Simulator.
 
 ---
 
-Made with love ❤ by Malhar Shah
+<p align="center">Made with love ❤️ by <a href="https://github.com/malharshah04">Malhar Shah</a></p>
