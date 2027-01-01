@@ -150,17 +150,19 @@ rail-games/
 
 ## Credits and licences
 
-The games were made by their original authors. This repository collects them, adds the entry page and makes them run together in the browser.
+**Created by [Malhar Shah](https://github.com/malharshah04):** Train Traffic Control, Orbital Rail, the Rail Games entry page, and the changes that make all the games run together in the browser.
 
-| Game | Author | Licence |
-| --- | --- | --- |
-| Bharat Rail Simulator | [Nibedan Pati and contributors](https://github.com/Heisenberg300604/bharat-rail-simulator) | [MIT](bharat-rail-simulator-main/LICENSE). Models and sounds: [asset credits](bharat-rail-simulator-main/web/docs/ASSET_CREDITS.md) |
-| reSL | [konovalov-aleks](https://github.com/konovalov-aleks/reSL); original ShortLine by Andrei Snegov, DOKA, 1992 | [GPL-3.0](reSL-main/LICENSE) |
-| Radhe Bharat Rail Simulator | [aayushm1069-sudo](https://github.com/aayushm1069-sudo/Radhe-Bharat-Rail-Simulator) | [MIT](Radhe-Bharat-Rail-Simulator-main/LICENSE) |
-| Train Traffic Control | Mantasir | No licence file |
-| Orbital Rail | Not stated in the game | No licence file |
+The other three come from open-source projects. Their licences require the original credits to stay:
 
-Changes made here: a link back to the entry page in each game, a mouse position fix and a build fix in reSL, and no analytics in Bharat Rail Simulator.
+| Game | This version | Based on | Licence |
+| --- | --- | --- | --- |
+| Train Traffic Control | Malhar Shah | Original | |
+| Orbital Rail | Malhar Shah | Original | |
+| Bharat Rail Simulator | Modified by Malhar Shah | [Nibedan Pati and contributors](https://github.com/Heisenberg300604/bharat-rail-simulator) | [MIT](bharat-rail-simulator-main/LICENSE). Models and sounds: [asset credits](bharat-rail-simulator-main/web/docs/ASSET_CREDITS.md) |
+| reSL | Modified by Malhar Shah | [konovalov-aleks](https://github.com/konovalov-aleks/reSL); ShortLine by Andrei Snegov, DOKA, 1992 | [GPL-3.0](reSL-main/LICENSE) |
+| Radhe Bharat Rail Simulator | Collected by Malhar Shah | [aayushm1069-sudo](https://github.com/aayushm1069-sudo/Radhe-Bharat-Rail-Simulator) | [MIT](Radhe-Bharat-Rail-Simulator-main/LICENSE) |
+
+Changes made here: a link back to the entry page in the four browser games, a mouse position fix and a build fix in reSL, and no analytics in Bharat Rail Simulator.
 
 ---
 
