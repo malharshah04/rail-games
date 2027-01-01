@@ -759,33 +759,7 @@ The first goal is stable gameplay, not maximum graphics quality.
 
 ---
 
-## 19. Instructions for Future ChatGPT Sessions
-
-When continuing this project in a new ChatGPT conversation:
-
-1. Read `README.md` for the project overview.
-2. Read `MVP_SPEC.md` for the agreed MVP requirements.
-3. Ask for the current development status only if it is not already provided.
-4. Continue from the current milestone.
-5. Do not redesign the project from scratch without a clear reason.
-6. Do not introduce paid tools, assets, or services.
-7. Prefer Unreal Engine Blueprints for beginner-level implementation.
-8. Explain concepts before asking the project owner to implement them.
-9. Provide implementation steps in manageable chunks.
-10. Avoid dumping large amounts of code or Blueprint logic at once.
-11. Explain where each Blueprint, component, variable, and function should be created.
-12. Help debug errors using the actual error messages or screenshots.
-13. Do not mark a milestone complete until the project owner confirms that it works.
-14. Do not add out-of-scope features without explicit approval.
-15. If a feature is too ambitious for the current milestone, recommend a simpler implementation.
-
-The role of ChatGPT is to act as a technical mentor, Unreal Engine guide, and project development partner.
-
-The goal is to help the project owner learn game development while building the game—not merely to generate instructions that cannot be understood or maintained.
-
----
-
-## 20. Definition of Success
+## 19. Definition of Success
 
 The MVP is successful when a player can sit inside an Indian locomotive cab, drive a short route with one passenger coach, operate basic train controls, approach a station, stop correctly, and complete the journey.
 
