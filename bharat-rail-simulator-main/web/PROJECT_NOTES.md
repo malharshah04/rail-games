@@ -1,4 +1,4 @@
-# CLAUDE.md — Bharat Rail Simulator (web)
+# PROJECT_NOTES.md — Bharat Rail Simulator (web)
 
 Read this first and you should not need to explore the repo to start work.
 Everything here is current as of 2026-12-08 (refreshed after living world L0–L2). **If you change something this
@@ -327,6 +327,6 @@ Keep the edit proportional: usually one table row or one line. Don't let this
 file grow into a second README — it is an index and a rulebook, not a manual.
 If a section gets long, move the detail into a `docs/` file and link it in §7.
 
-When the owner says **"update CLAUDE.md"** or **"refresh the context doc"**,
+When the owner says **"update PROJECT_NOTES.md"** or **"refresh the context doc"**,
 re-verify §1, §4, §6 against the actual tree (`git log` since the date at the
 top, `npm test`, `find src -type f`) and restamp the date.

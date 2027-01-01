@@ -68,7 +68,7 @@ bharat-rail-simulator/
 
 ```
 bharat-rail-mobile/
-  CLAUDE.md                     # agent context for the mobile project (§3)
+  PROJECT_NOTES.md                     # agent context for the mobile project (§3)
   Assets/
     _Game/
       Scenes/
@@ -260,13 +260,13 @@ Same Unity project, Xcode build. Needs Apple Developer ($99/year — owner decid
 
 ---
 
-## 3. The mobile CLAUDE.md (agent prompt)
+## 3. The mobile PROJECT_NOTES.md (agent prompt)
 
-This goes into `bharat-rail-mobile/CLAUDE.md` and serves as the context doc for
+This goes into `bharat-rail-mobile/PROJECT_NOTES.md` and serves as the context doc for
 any AI agent working on the Unity project:
 
 ```markdown
-# CLAUDE.md — Bharat Rail Simulator (mobile, Unity 6)
+# PROJECT_NOTES.md — Bharat Rail Simulator (mobile, Unity 6)
 
 ## 1. What this is
 
@@ -416,7 +416,7 @@ unity -batchmode -runTests -testPlatform EditMode -projectPath ../bharat-rail-mo
 
 | File | Purpose |
 | :-- | :-- |
-| `CLAUDE.md` | Agent context (§3 above) |
+| `PROJECT_NOTES.md` | Agent context (§3 above) |
 | `README.md` | Setup: Unity version, Android SDK, how to build |
 | `docs/PORT_LOG.md` | Per-module port status: which JS file → which C# file, golden test status, notes |
 | `docs/TOUCH_CONTROLS.md` | Touch layout design, with diagrams |

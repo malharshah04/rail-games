@@ -1,6 +1,6 @@
 // DrivingHUD — touch-first driving interface using UI Toolkit.
 // Subscribes to GameState.OnHudUpdated and refreshes from HudSnapshot.
-// Layout follows §6.2 of mobile/CLAUDE.md: thumb-zone design.
+// Layout follows §6.2 of mobile/PROJECT_NOTES.md: thumb-zone design.
 
 using UnityEngine;
 using UnityEngine.UIElements;

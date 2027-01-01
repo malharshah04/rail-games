@@ -2,7 +2,7 @@
 
 > [!NOTE]
 > **L0, L1 and L2 built 2026-12-08; L3–L5 approved, not yet built** (drafted 2026-12-07). Each phase needs the owner's yes/no before it
-> starts ([CLAUDE.md](../CLAUDE.md) §2 rule 9). Covers the owner's list of 2026-12-07:
+> starts ([PROJECT_NOTES.md](../PROJECT_NOTES.md) §2 rule 9). Covers the owner's list of 2026-12-07:
 > frame-rate drops, people that "look like ghosts", **D2** dynamic weather, **D6** dust,
 > heat haze and monsoon extras, **D3** doors and boarding, **C2** realistic camera angles.
 

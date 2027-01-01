@@ -1,4 +1,4 @@
-# CLAUDE.md — Bharat Rail Simulator Mobile (Unity 6)
+# PROJECT_NOTES.md — Bharat Rail Simulator Mobile (Unity 6)
 
 Read this first. It is the full context for the mobile app project.
 Updated: 2026-12-04.

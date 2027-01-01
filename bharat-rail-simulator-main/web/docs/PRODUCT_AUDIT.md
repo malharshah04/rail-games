@@ -2,7 +2,7 @@
 
 **Status:** research and recommendations only (2026-12-04). **Nothing in this
 document has been built.** Every item needs the owner's yes/no before work
-starts ([CLAUDE.md](../CLAUDE.md) §2 rule 9).
+starts ([PROJECT_NOTES.md](../PROJECT_NOTES.md) §2 rule 9).
 
 Written from two seats at once: a **product manager** (who plays this, why they
 stay, what competitors teach us) and a **technical lead** (what the code can
@@ -21,7 +21,7 @@ It sits beside the existing plans and does not replace them:
 | :-- | :-- |
 | **Can it become an Android app?** | **Yes, with the same 3D models, the same sounds and the same physics.** The owner asked for the best-performing stack without compromise (2026-12-04), so the recommendation is a **native app built in Unity 6 (C#, URP)**. It is not the web build in a wrapper. iOS comes from the same Unity project. The web game stays as it is, the free "open from a link" version. §2 explains the choice and what carries over. |
 | **With exactly the same performance?** | **Native gives the best performance a phone can deliver, but no game can promise identical performance on every phone.** A ₹12,000 phone has a fraction of the GPU of a MacBook. The *models* stay identical. What changes per phone is the *graphics tier*: resolution, shadows, view distance and scenery density. Native removes the browser's overhead: JavaScript garbage collection, WebGL call validation, uncompressed textures, and no access to Android's thermal API. That is what gets budget phones from "playable" to "smooth". A 2-week test build on a real budget phone (§2.4, U0) confirms this with numbers before the full port starts. |
-| **Is the game fast today?** | **On a desktop, mostly yes** (measured on all six routes, §3.1). Low holds 60 FPS everywhere. High dips to 38–50 FPS on Howrah → Bandel and Bhor Ghat even on an M4. Draw calls (62–281) have grown well past the 46–88 budget in CLAUDE.md, and ~370 MB of raw data stays in memory. On top of that, renderer choices cost a lot on weak GPUs, the biggest being the logarithmic depth buffer, which switches off a GPU optimisation on every pixel. §3.3 lists 13 fixes. |
+| **Is the game fast today?** | **On a desktop, mostly yes** (measured on all six routes, §3.1). Low holds 60 FPS everywhere. High dips to 38–50 FPS on Howrah → Bandel and Bhor Ghat even on an M4. Draw calls (62–281) have grown well past the 46–88 budget in PROJECT_NOTES.md, and ~370 MB of raw data stays in memory. On top of that, renderer choices cost a lot on weak GPUs, the biggest being the logarithmic depth buffer, which switches off a GPU optimisation on every pixel. §3.3 lists 13 fixes. |
 | **"Any city to any city"?** | Yes. The plan already exists ([NETWORK_PLAN.md](NETWORK_PLAN.md)). No competitor offers arbitrary origin → destination across a national network. The closest is Train Sim World's "route hopping". So this would be the game's **signature feature**. §5 adds what the research changes about that plan. |
 | **What rich features can be added?** | §4 catalogues ~45 features in seven groups (driving depth, rolling stock, career, atmosphere, new ways to play, sharing, reach), each compared with the competitor that proves players want it. Top picks: **Rajdhani livery + rake builder, daily challenge, ride-as-passenger, video clip export, neutral sections + equipment faults, fog season, loco pilot career, Vande Bharat.** Several have no equivalent in any competitor found. |
 | **What should come first?** | **The small web performance fixes (P10, P1, P2, P11, P3, P5: days each), and in parallel the Unity test build U0 (2 weeks). Then the Unity port, then the network**, built once in shared data so both versions get it. §7 has the order. |
@@ -51,14 +51,14 @@ Severity: 🔴 blocks growth · 🟠 limits growth · 🟡 polish.
 | W1 | **No phone support at all.** Driving is keyboard-only; the mouse only moves cameras. | `hooks/pointerInput.js` is camera-only; no touch handlers anywhere in `src/`. Mobile is out of scope in `WEB_MVP_SPEC.MD` §15. | 🔴 |
 | W2 | **Content is short.** Six routes of 8–16 km, so a full playthrough takes an evening. | Competitors list ~40 routes (Highbrow) or 200–2,600 km routes (MSTS/Open Rails community). | 🔴 |
 | W3 | **The renderer is tuned for a MacBook.** Log depth buffer, physically-based materials everywhere, 2048 px textures uploaded uncompressed. All fine on an M4, costly on phones and old laptops. | §3.2 | 🟠 |
-| W4 | **Only tested in Chrome on macOS.** Windows, Firefox and Safari are unverified. Windows is most of the Indian desktop audience *(assumption)*. | CLAUDE.md §6 | 🟠 |
+| W4 | **Only tested in Chrome on macOS.** Windows, Firefox and Safari are unverified. Windows is most of the Indian desktop audience *(assumption)*. | PROJECT_NOTES.md §6 | 🟠 |
 | W5 | **One 1.67 MB JavaScript file** (490 KB gzipped) before anything appears, plus ~21 MB of models and audio. | `npm run build` output, §3.1 | 🟠 |
 | W6 | **English UI only.** | No `locales/`; C3 not started | 🟠 |
 | W7 | **No reason to return beyond records.** No career, daily challenge or service list. | B2 Daily Working and B3 Loco Link not built | 🟠 |
 | W8 | **No recovery if the GPU resets.** If the WebGL context is lost, the game stays black. | No `webglcontextlost` handler in `src/`. This is rare on desktop and common on Android when the app is backgrounded (§9). | 🟠 (🔴 on mobile) |
-| W9 | **Electric locos only.** No diesel, EMU or Vande Bharat. | CLAUDE.md §6 | 🟡 |
+| W9 | **Electric locos only.** No diesel, EMU or Vande Bharat. | PROJECT_NOTES.md §6 | 🟡 |
 | W10 | **Weather is fixed per run** and animals are static. | D2 not built | 🟡 |
-| W11 | **Saves are in localStorage only.** Clearing the browser wipes progress, and nothing moves between devices. | CLAUDE.md §6 | 🟡 (🟠 once there is a long network trip to save) |
+| W11 | **Saves are in localStorage only.** Clearing the browser wipes progress, and nothing moves between devices. | PROJECT_NOTES.md §6 | 🟡 (🟠 once there is a long network trip to save) |
 | W12 | **The performance budget has drifted.** Measured draw calls are 62–281 against the 46–88 recorded; triangles reach 4.2 M. Nobody noticed because an M4 absorbs it. | §3.1 | 🟠 |
 | W13 | **A licence dependency**: the wayside station building is used with the author's permission under the Sketchfab Standard licence, not CC. | ASSET_CREDITS | 🟡: keep the permission in writing; the procedural fallback already exists |
 
@@ -230,7 +230,7 @@ the main thread, or spreading it over several frames, fixes both (P13).
 2. **High dips even on an M4**: Howrah → Bandel to 38.5 FPS in the orbit
    camera (the adaptive resolution dropped to 1.2) and Bhor Ghat to 49.7 FPS.
    Busy Bengal towns and the ghat scenery are the heaviest scenes.
-3. **Draw calls are 62–281, against the 46–88 recorded in CLAUDE.md.** The
+3. **Draw calls are 62–281, against the 46–88 recorded in PROJECT_NOTES.md.** The
    GLB coaches, rich scenery and new stock have grown the scene past its own
    documented budget. That record needs updating, and the growth needs a
    per-object breakdown (P10).
@@ -266,7 +266,7 @@ the main thread, or spreading it over several frames, fixes both (P13).
 
 ### 3.3 The plan, ranked by value ÷ effort
 
-Each item keeps today's look as the default where it changes visuals (CLAUDE.md rule 3), and each states how to verify it.
+Each item keeps today's look as the default where it changes visuals (PROJECT_NOTES.md rule 3), and each states how to verify it.
 
 | # | Change | Effort | Expected gain | Verify by |
 | :-: | :-- | :-: | :-- | :-- |
@@ -279,7 +279,7 @@ Each item keeps today's look as the default where it changes visuals (CLAUDE.md 
 | **P7** | **A 30 FPS cap / battery saver** (render every other frame; physics already runs fixed-step) | S | Half the GPU heat on phones | Phone FPS stays stable over 20 min |
 | **P8** | **Audio loops to Opus/AAC at a lower bitrate**, horns stay WAV | S | A few MB smaller download | File sizes; listen test (owner) |
 | **P9** | **Loco LODs** (a ~30k-triangle far version of each loco) | M | Fewer triangles in orbit and trackside views | Triangle counts in §3.1 |
-| **P10** | **Draw-call breakdown + budget refresh**: measure the cost of each scene group (train, scenery kits, stations, signals, crowds), find what pushed 46–88 up to 62–281, then batch or merge the worst offenders and update CLAUDE.md's budget | S | Back under a stated budget; fewer CPU-side calls (what weak CPUs feel most) | `__BRS__.stats()` per group, before and after |
+| **P10** | **Draw-call breakdown + budget refresh**: measure the cost of each scene group (train, scenery kits, stations, signals, crowds), find what pushed 46–88 up to 62–281, then batch or merge the worst offenders and update PROJECT_NOTES.md's budget | S | Back under a stated budget; fewer CPU-side calls (what weak CPUs feel most) | `__BRS__.stats()` per group, before and after |
 | **P11** | **Free CPU copies of static geometry after GPU upload** (Three.js `BufferAttribute.onUpload`), and stream long ambience loops instead of fully decoding them | S–M | Up to a few hundred MB less main memory *(to measure)*. Matters most on phones. | `Runtime.getHeapUsage` buffers figure, before and after |
 | **P12** | **Rich-scenery density per preset on High**: Howrah → Bandel peaks at 4.2 M triangles. Cap triangles in towns (fewer, merged houses at distance). | S | No High-preset dips on an M4 | §3.1 table on Howrah → Bandel and Bhor Ghat |
 | **P13** | **Build routes without freezing the page**: run the pure parts of route building (terrain heights, scenery placement, kit merging) in a Web Worker, or spread them over frames; pre-build the next scenery chunks before the train reaches them | M | Loading 3–5 s → about 1–2 s on slow CPUs; no 50–67 ms hitches *(to measure)* | The 6× CPU table above |

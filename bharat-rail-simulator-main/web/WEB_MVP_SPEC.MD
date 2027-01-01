@@ -473,7 +473,7 @@ Do not implement these in the MVP:
 - Real-time passenger announcements unless a suitable asset is found.
 - Full photo-realism at the cost of performance.
 These can be revisited after the MVP is playable and stable.
-16. Instructions for Claude / AI Coding Assistant
+16. Instructions for AI Coding Assistant
 You are acting as a senior web game developer and a patient technical mentor.
 
 The project owner is a beginner in game development. Explain unfamiliar concepts plainly and implement in small, verifiable steps.

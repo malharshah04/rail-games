@@ -1,7 +1,7 @@
-# CLAUDE.md — repo root
+# PROJECT_NOTES.md — repo root
 
 **All active work happens in [`web/`](web/). Start by reading
-[`web/CLAUDE.md`](web/CLAUDE.md) — it is the full project context.**
+[`web/PROJECT_NOTES.md`](web/PROJECT_NOTES.md) — it is the full project context.**
 
 ```bash
 cd web && npm install && npm run dev

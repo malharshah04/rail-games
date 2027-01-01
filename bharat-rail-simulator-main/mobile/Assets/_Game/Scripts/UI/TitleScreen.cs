@@ -1,5 +1,5 @@
 // TitleScreen — home screen with network map, From/To pickers, and quick play.
-// UI Toolkit controller per §6.2 of mobile/CLAUDE.md.
+// UI Toolkit controller per §6.2 of mobile/PROJECT_NOTES.md.
 
 using UnityEngine;
 using UnityEngine.UIElements;

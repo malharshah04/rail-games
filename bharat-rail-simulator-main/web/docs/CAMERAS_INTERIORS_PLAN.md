@@ -2,7 +2,7 @@
 
 **Status (2026-12-04):** **C1 drone built** (Fly / Hover / Follow, camera picker on Tab, keys 7 drone · 9 chase · G mode · T look). Owner decisions: interiors exclude the loco cab (I6 dropped); the Shatabdi chair car is built in code (I5). The rest is plan. The owner reads
 this, then says which phase to build. Each phase still gets a short
-description and a yes/no before work starts ([CLAUDE.md](../CLAUDE.md) §2 rule 9).
+description and a yes/no before work starts ([PROJECT_NOTES.md](../PROJECT_NOTES.md) §2 rule 9).
 
 What the owner asked for:
 1. More camera angles, both **realistic** and **cinematic**.
@@ -184,7 +184,7 @@ What is wrong, as seen in these shots:
 | 4 | **ICF door: a huge flat yellow bar and a pale-blue box door leaf** | Same |
 | 5 | **Passengers have box heads** and one fills a third of the LHB view | Crowd model (~450 triangles, built for 200 people in one draw call) used up close |
 | 6 | **Berths are plain boxes**: no ladders, reading lights, racks, fans, bottle holders or mirror | Hand-built interior |
-| 7 | **The Shatabdi rake shows a sleeper interior**, but it is a chair car | Known limitation in CLAUDE.md §6 |
+| 7 | **The Shatabdi rake shows a sleeper interior**, but it is a chair car | Known limitation in PROJECT_NOTES.md §6 |
 
 **The owner's models were never used inside.** The Blender exports in
 `incoming-models/` contain full interiors. The processing scripts

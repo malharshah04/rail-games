@@ -2,7 +2,7 @@
 
 > [!NOTE]
 > **Plan only. Nothing is built yet** (drafted 2026-12-05). Each phase needs the
-> owner's yes/no before it starts ([CLAUDE.md](../CLAUDE.md) §2 rule 9). It
+> owner's yes/no before it starts ([PROJECT_NOTES.md](../PROJECT_NOTES.md) §2 rule 9). It
 > replaces the short "B3 Loco Link" idea in `ENHANCEMENTS_PLAN.md`.
 
 **Start as an Assistant Loco Pilot in a crew lobby. Earn your way to Mail/Express and premium
@@ -32,7 +32,7 @@ Today every run stands alone. The career gives runs a **reason and a memory**:
 - **Route knowledge** is per leg and per direction, as on IR: you learn a section before
   you are rostered on it, and the Bharat Network map lights up as you become competent.
 
-**Additive (CLAUDE.md rule 3):** the career is a separate mode. Outside it, every route, loco and
+**Additive (PROJECT_NOTES.md rule 3):** the career is a separate mode. Outside it, every route, loco and
 train stays free to pick, exactly as today. Inside it, you take only the duties your grade allows,
 because that is the whole point of a career.
 

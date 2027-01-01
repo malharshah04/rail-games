@@ -1,5 +1,5 @@
 // LegInterlude — shown between network legs. Displays score, offers next/skip/save.
-// UI Toolkit controller per §6.2 of mobile/CLAUDE.md.
+// UI Toolkit controller per §6.2 of mobile/PROJECT_NOTES.md.
 
 using UnityEngine;
 using UnityEngine.UIElements;
