@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>reSL (ShortLine)</title>
+<link rel="icon" href="icon.png">
+<style>
+  html, body { margin: 0; height: 100%; background: #000; color: #ddd; font: 15px/1.4 system-ui, sans-serif; }
+  body { display: flex; flex-direction: column; overflow: hidden; }
+  header { display: flex; flex-wrap: wrap; gap: 4px 20px; padding: 8px 14px; background: #1b1b1b; }
+  a { color: #ffd21f; }
+  main { flex: 1; min-height: 0; position: relative; display: grid; place-items: center; }
+  /* The game draws 640x350 stretched to a 4:3 picture, as on a VGA monitor. */
+  canvas { display: block; outline: none; touch-action: none; }
+  #status { position: absolute; padding: 20px; text-align: center; }
+  #status:empty { display: none; }
+</style>
+</head>
+<body>
+<header>
+  <a href="../../index.html">← All rail games</a>
+  <span>Press Space to switch between running trains and building track. Use a long press as the right button on touch screens.</span>
+</header>
+<main>
+  <canvas id="canvas" tabindex="0"></canvas>
+  <div id="status" role="status">Loading…</div>
+</main>
+<script src="resl.js"></script>
+<script>
+  const canvas = document.getElementById('canvas');
+  const status = document.getElementById('status');
+  canvas.addEventListener('contextmenu', (e) => e.preventDefault());
+  // Scale with CSS only: SDL keeps its own drawing size and maps the mouse from it.
+  function fit() {
+    const box = canvas.parentElement;
+    const ratio = canvas.width / canvas.height;
+    const w = Math.min(box.clientWidth, box.clientHeight * ratio);
+    canvas.style.setProperty('width', w + 'px', 'important');
+    canvas.style.setProperty('height', w / ratio + 'px', 'important');
+  }
+  addEventListener('resize', fit);
+  const fail = (e) => {
+    status.textContent = location.protocol === 'file:'
+      ? 'This game needs a local web server. Run start.bat, or "python -m http.server" in the rail-games folder.'
+      : 'The game could not start: ' + (e && e.message || e);
+  };
+  createModule({ canvas, print: console.log, printErr: console.warn })
+    .then((game) => {
+      status.textContent = '';
+      canvas.focus();
+      game.callMain(['--windowed']);
+      fit();
+      new MutationObserver(fit).observe(canvas, { attributes: true, attributeFilter: ['width', 'height'] });
+    })
+    .catch(fail);
+</script>
+</body>
+</html>

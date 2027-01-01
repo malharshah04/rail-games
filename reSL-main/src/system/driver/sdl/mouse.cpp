@@ -305,6 +305,15 @@ void MouseDriver::handle(
     }
 }
 
+// SDL reports mouse events in the coordinates of the 4:3 picture (physical),
+// but the game works in the original video mode coordinates (logical).
+static int toLogicalY(int y)
+{
+    if (Driver::instance().vga().isDebugMode())
+        return y;
+    return y * LOGICAL_SCREEN_HEIGHT / PHYSICAL_SCREEN_HEIGHT;
+}
+
 void MouseDriver::onMouseButtonEvent(const SDL_MouseButtonEvent& e)
 {
     m_isTouchDevice = false;
@@ -324,7 +333,7 @@ void MouseDriver::onMouseButtonEvent(const SDL_MouseButtonEvent& e)
     else
         m_mouseButtonState &= (~btn);
 
-    handle(mouseEventFlags, m_mouseButtonState, e.x, e.y);
+    handle(mouseEventFlags, m_mouseButtonState, e.x, toLogicalY(e.y));
 }
 
 void MouseDriver::onMouseMove(const SDL_MouseMotionEvent& e)
@@ -336,7 +345,7 @@ void MouseDriver::onMouseMove(const SDL_MouseMotionEvent& e)
 
     // limit mouse movement if the debug graphics is active
     const Sint32 x = std::min(e.x, LOGICAL_SCREEN_WIDTH);
-    const Sint32 y = std::min(e.y, LOGICAL_SCREEN_HEIGHT);
+    const Sint32 y = std::min(toLogicalY(e.y), LOGICAL_SCREEN_HEIGHT);
 
     // window is small => coordinates can't be large
     assert(x <= std::numeric_limits<std::int16_t>::max());

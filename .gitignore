@@ -1,0 +1,30 @@
+# Dependencies and build folders
+node_modules/
+dist/
+build/
+.fetch_content/
+.gradle/
+.godot/
+bin/
+obj/
+__pycache__/
+
+# Packages and archives: unpack them instead of committing them
+*.zip
+*.apk
+*.aab
+
+# Secrets and local settings
+.env
+.env.*
+*.keystore
+*.jks
+local.properties
+google-services.json
+
+# Editor and system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log

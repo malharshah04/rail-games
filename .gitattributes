@@ -1,0 +1,2 @@
+start.bat text eol=crlf
+play/** -text
